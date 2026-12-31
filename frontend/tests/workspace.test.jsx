@@ -291,3 +291,24 @@ test('a standalone preview keeps drafts local and never calls the API', async ()
     vi.unstubAllEnvs()
   }
 })
+
+test('landing respects reduced motion and lets the visitor start and pause the wave', async () => {
+  window.history.replaceState({}, '', '/')
+  vi.stubGlobal('matchMedia', () => ({
+    matches: true,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }))
+  const user = userEvent.setup()
+  render(<App />)
+  const line = document.querySelector('.wave path')
+  const initial = line.getAttribute('d')
+  await user.click(button('Play animation'))
+  await waitFor(() => expect(line.getAttribute('d')).not.toEqual(initial))
+  await user.click(button('Pause animation'))
+  const frozen = line.getAttribute('d')
+  await new Promise((resolve) => requestAnimationFrame(resolve))
+  expect(line.getAttribute('d')).toEqual(frozen)
+  await user.click(button('Play animation'))
+  await waitFor(() => expect(line.getAttribute('d')).not.toEqual(frozen))
+})
