@@ -1,0 +1,122 @@
+.mode-button,
+.viva-label,
+.viva-actions,
+.viva-actions button,
+.viva-progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.mode-button {
+  height: 38px;
+  padding: 0 13px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: 11px;
+  color: var(--text);
+  font-weight: 600;
+}
+.mode-button svg,
+.viva-label svg {
+  color: var(--accent);
+}
+.mode-button:hover,
+.mode-button.active {
+  background: var(--hover);
+}
+.viva-label {
+  font-size: 13px;
+  color: var(--soft);
+}
+.viva-emblem {
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  color: var(--ink);
+  background: var(--accent);
+  transform: rotate(-6deg);
+}
+.viva-emblem + h1 + p {
+  max-width: 505px;
+  margin: 14px auto 0;
+  text-wrap: balance;
+}
+.viva-example {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  color: var(--muted);
+}
+.viva-example button {
+  font-size: 13px;
+  color: var(--soft);
+  border-bottom: 1px dashed var(--muted);
+}
+.viva-example small {
+  font-size: 12px;
+}
+.viva-progress {
+  width: min(740px, 91%);
+  margin: 5px auto 0 auto;
+  color: var(--soft);
+  font-size: 12px;
+  padding: 8px 0 14px;
+}
+.viva-progress strong {
+  margin-right: 7px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.viva-progress span {
+  height: 4px;
+  background: var(--line);
+  border-radius: 4px;
+  flex: 1;
+}
+.viva-progress .done {
+  background: var(--accent);
+}
+.viva-progress .current {
+  background: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.viva-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  gap: 18px;
+  font-size: 13px;
+}
+.viva-actions span {
+  margin-right: auto;
+}
+.viva-actions .primary {
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .mode-button {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .viva-actions {
+    justify-content: center;
+    gap: 12px;
+  }
+  .viva-actions span {
+    justify-content: center;
+    width: 100%;
+  }
+  .viva-actions .primary {
+    padding: 8px 10px;
+  }
+  .viva-label {
+    font-size: 12px;
+  }
+}
