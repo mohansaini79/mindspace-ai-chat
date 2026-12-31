@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AuthDialog } from './Auth'
 import { request } from './api'
+import { previewPersonas } from './prompts'
 import Workspace from './Workspace'
 import Landing from './Landing'
 
@@ -61,6 +62,11 @@ export default function App() {
       setBusy(true)
       if (!signal) setError('')
       try {
+        // An independent frontend build can display the workspace without a configured API.
+        if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
+          setSetup({ ready: false, preview: true, personas: previewPersonas })
+          return
+        }
         const info = await request('/api/bootstrap', { signal })
         if (signal?.aborted) return
         setSetup(info)

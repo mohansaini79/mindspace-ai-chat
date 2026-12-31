@@ -271,3 +271,23 @@ test('Viva Lab uses the project brief, restores progress and exports completed n
   await user.click(button('New viva'))
   expect(input()).toHaveValue('')
 })
+
+test('a standalone preview keeps drafts local and never calls the API', async () => {
+  vi.stubEnv('PROD', true)
+  vi.stubEnv('VITE_API_URL', '')
+  try {
+    window.history.replaceState({}, '', '/')
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(await screen.findByRole('button', { name: 'Explore the dashboard' }))
+    await user.click(button('Build a REST API'))
+    expect(screen.getByLabelText('AI persona')).toHaveValue('coding')
+    await user.click(button('Send message'))
+    expect(screen.getByRole('dialog')).toHaveTextContent('Dashboard preview')
+    await user.click(button('Back to my draft'))
+    expect(input().value).toContain('REST API')
+    expect(fetch).not.toHaveBeenCalled()
+  } finally {
+    vi.unstubAllEnvs()
+  }
+})

@@ -1,6 +1,7 @@
 import mark from '../mark.svg'
 import { useEffect, useRef, useState } from 'react'
 import {
+  Info,
   LogIn,
   LogOut,
   MessageCircle,
@@ -26,6 +27,7 @@ function groupName(value) {
 
 export default function Sidebar({
   account,
+  preview,
   chats,
   current,
   query,
@@ -109,7 +111,9 @@ export default function Sidebar({
                 ? 'No matching chats.'
                 : account
                   ? 'Your conversations will appear here.'
-                  : 'Sign in to see your conversations here.'}
+                  : preview
+                    ? 'Chat history is unavailable in preview mode.'
+                    : 'Sign in to see your conversations here.'}
             </span>
           </div>
         )}
@@ -183,8 +187,8 @@ export default function Sidebar({
           </>
         ) : (
           <button className="guest-profile" onClick={openAuth}>
-            <LogIn size={17} />
-            Sign in with Google
+            {preview ? <Info size={17} /> : <LogIn size={17} />}
+            {preview ? 'About this preview' : 'Sign in with Google'}
           </button>
         )}
       </div>

@@ -361,6 +361,7 @@ export default function Workspace({
           editChat,
           signOut,
         }}
+        preview={setup?.preview}
         openAuth={() => {
           setDrawer(false)
           openAuth()
@@ -407,7 +408,7 @@ export default function Workspace({
             </button>
             {!account && (
               <button className="signin" onClick={openAuth}>
-                {setup?.ready ? 'Sign in' : 'Connect services'}
+                {setup?.preview ? 'Preview' : setup?.ready ? 'Sign in' : 'Connect services'}
               </button>
             )}
           </div>
@@ -511,9 +512,11 @@ export default function Workspace({
               ? 'Sign in to send messages and save your chats.'
               : !setup
                 ? 'Connecting to your workspace…'
-                : setup.offline
-                  ? 'Chat server unavailable. Check the connection to try again.'
-                  : 'Local preview · Connect services to send messages and save chats.'}
+                : setup.preview
+                  ? 'Preview mode · Drafts stay in this tab. Chat is offline.'
+                  : setup.offline
+                    ? 'Chat server unavailable. Check the connection to try again.'
+                    : 'Local preview · Connect services to send messages and save chats.'}
         </footer>
       </main>
     </div>

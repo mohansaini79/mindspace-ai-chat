@@ -2,7 +2,7 @@
 
 **Developed by Mohan Saini** · Full-Stack AI Developer assignment for **Megaminds IT Services**
 
-**Project duration** 3 days
+**Time spent** Approximately 20 hours over 3 days.
 
 Mindspace is a personal AI workspace for studying, writing and working through code. Switch the assistant's role mid-conversation, search past answers or practise explaining a project in **Viva Lab**.
 
@@ -224,7 +224,7 @@ gunicorn run:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
 ### Vercel frontend
 
 1. Import the repository in [Vercel](https://vercel.com/docs/frameworks/frontend/vite). Select `frontend` as root, Vite as framework, `npm ci` for install, `npm run build` for build and `dist` as output.
-2. Set `VITE_API_URL` to the Render HTTPS origin without `/api` or a trailing slash. Deploy again if a build-time variable changes.
+2. Set `VITE_API_URL` to the Render HTTPS origin without `/api` or a trailing slash. Deploy again if a build-time variable changes. A production build without this setting is a clearly labelled dashboard preview. Drafts remain in the browser and there are no API requests.
 3. Set the exact production origin in both Google authorized JavaScript origins and Render's `FRONTEND_ORIGIN`. Verify the homepage, direct `/chat` navigation, sign-in, history and a real model response using the deployed URLs.
 
 ### Troubleshooting and limits

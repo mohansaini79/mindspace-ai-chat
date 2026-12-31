@@ -116,6 +116,10 @@ export default function Landing({
             </button>
           ) : busy || !setup ? (
             <span role="status" aria-label="Connecting" className="spinner" />
+          ) : setup.preview ? (
+            <button className="primary" onClick={enter}>
+              Explore the dashboard <ArrowUpRight size={17} />
+            </button>
           ) : !setup.ready || conflict ? (
             <button className="primary" onClick={openAuth}>
               Connect services
@@ -132,7 +136,9 @@ export default function Landing({
         <small>
           {account
             ? 'Signed in as ' + account.name
-            : 'Sign in to send messages and save your chats.'}
+            : setup?.preview
+              ? 'Preview mode · Sign-in and AI replies require a connected server.'
+              : 'Sign in to send messages and save your chats.'}
         </small>
       </section>
       <footer className="credit">

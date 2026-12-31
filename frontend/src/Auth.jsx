@@ -97,6 +97,19 @@ const providers = {
 }
 
 export function AuthDialog({ setup, onClose, onCredential, refresh, busy, error }) {
+  if (setup?.preview) {
+    return (
+      <Dialog title="Dashboard preview" onClose={onClose}>
+        <p>
+          Try a persona, edit a prompt or prepare a project brief for Viva Lab. Your draft stays in
+          this tab. Sign-in, AI replies and saved history need a connected chat server.
+        </p>
+        <button className="primary" onClick={onClose}>
+          Back to my draft
+        </button>
+      </Dialog>
+    )
+  }
   const ready = setup?.ready
   const configuredId = import.meta.env.VITE_GOOGLE_CLIENT_ID
   const conflict = configuredId && configuredId !== setup?.google_client_id

@@ -67,3 +67,12 @@ export const promptSets = [
     ],
   ],
 ]
+
+// Only labels and drafting tips are public. All system prompts stay on the server.
+export const previewPersonas = [
+  ['general', 'General Assistant', 'Ask a question or pick a prompt to edit.'],
+  ['coding', 'Coding Expert', 'Describe the problem and include a small code sample.'],
+  ['study', 'Study Tutor', 'Choose a topic and tell me which part is unclear.'],
+  ['interview', 'Interview Coach', 'Describe the role and the skills you want to practise.'],
+  ['creative', 'Creative Writer', 'Start with your audience and the tone you want.'],
+].map(([id, name, description]) => ({ id, name, description }))
