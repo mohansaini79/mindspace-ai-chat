@@ -2,13 +2,15 @@
 
 **Developed by Mohan Saini** · Full-Stack AI Developer assignment for **Megaminds IT Services**
 
+[Open Mindspace](https://mindspace-ai-mohan-saini.vercel.app/) · [Go to the dashboard](https://mindspace-ai-mohan-saini.vercel.app/chat) · [Check API readiness](https://mindspace-api-mohan-saini.onrender.com/api/ready)
+
 **Time spent** Approximately 20 hours over 3 days.
 
 Mindspace is a personal AI workspace for studying, writing and working through code. Switch the assistant's role mid-conversation, search past answers or practise explaining a project in **Viva Lab**.
 
 ## Try it in two minutes
 
-1. Visit [the landing page](http://localhost:5173/). **Open dashboard** lets visitors explore the interface, pick a persona, shuffle quick prompts and draft a question. Sign in with Google to save or send it.
+1. Visit [the landing page](https://mindspace-ai-mohan-saini.vercel.app/). **Open dashboard** lets visitors explore the interface, pick a persona, shuffle quick prompts and draft a question. Sign in with Google to save or send it.
 2. Ask Coding Expert to write a Python function. Switch to Study Tutor and ask for an explanation of the same function. Copy the formatted answer or regenerate it.
 3. Rename the chat and search for a phrase from the answer. Reopen the result to check persistence.
 4. Open **Viva Lab**, select the editable Mindspace brief or write your own, then answer three questions. They cover a feature, a design trade-off and a failure case. Reopen the round from history to resume. After the review, **Download notes** exports your brief, questions, answers and feedback as a text file.
