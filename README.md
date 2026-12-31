@@ -4,7 +4,7 @@
 
 [Open Mindspace](https://mindspace-ai-mohan-saini.vercel.app/) · [Go to the dashboard](https://mindspace-ai-mohan-saini.vercel.app/chat) · [Check API readiness](https://mindspace-api-mohan-saini.onrender.com/api/ready)
 
-**Time spent** Approximately 20 hours over 3 days.
+**Time spent** Approximately 11 hours over 3 days.
 
 Mindspace is a personal AI workspace for studying, writing and working through code. Switch the assistant's role mid-conversation, search past answers or practise explaining a project in **Viva Lab**.
 
